@@ -1,0 +1,21 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# Visual Studio / kullanıcı ayarları
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# NuGet / test çıktıları
+*.nupkg
+TestResults/
+*.trx
+
+# İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store
