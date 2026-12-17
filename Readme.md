@@ -1,7 +1,7 @@
 # Spor Salonu Otomasyonu — MSSQL + Visual Studio (WinForms)
 
 > **Canlı Durum Panosu:** Bu dosya, proje adımları tamamlandıkça anlık olarak güncellenir.
-> Son güncelleme: 16.12.2026 — Aşama 0–2 tamamlandı: ortam ve ister analizi, 3N veritabanı şeması ve PK dışı index'ler hazır. Sıradaki adım: stored procedure'ler.
+> Son güncelleme: 17.12.2026 — Aşama 0–5 tamamlandı: 24 stored procedure, 10 trigger ve 32/32 başarılı SQL testi. Sıradaki adım: WinForms uygulaması.
 
 ## Proje Özeti
 
@@ -50,31 +50,31 @@
 
 ## Aşama 3 — Stored Procedure ile CRUD İşlemleri (Tüm Tablolar)
 
-- [ ] **3.1** `UyelikPaketleri` için `sp_UyelikPaketleri_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak.
-- [ ] **3.2** `Egitmenler` için `sp_Egitmenler_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak.
-- [ ] **3.3** `Uyeler` için `sp_Uyeler_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak (paket süresinden otomatik bitiş tarihi hesabı ve ilişkili listeleme join'leri dahil).
-- [ ] **3.4** `Satislar` için `sp_Satislar_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak (paket fiyatı varsayılanı, indirim doğrulaması ve join'li listeleme dahil).
-- [ ] **3.5** `GirisLogları` için `sp_GirisLogları_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak (kullanım süresi hesabı ve join'li listeleme dahil).
-- [ ] **3.6** `SilinenKayitArsivi` için `sp_SilinenKayitArsivi_Ekle / _Listele / _Guncelle / _Sil` prosedürleri yazılacak (JSON doğrulama ve tablo filtresi dahil).
-- [ ] **3.7** 24 prosedür `sqlcmd` ile derlenip `sys.procedures` üzerinden doğrulanacak; tümü `CREATE OR ALTER`, parametreli ve Türkçe `THROW` mesajlı olacak.
+- [x] **3.1** `UyelikPaketleri`: `sp_UyelikPaketleri_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu.
+- [x] **3.2** `Egitmenler`: `sp_Egitmenler_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu.
+- [x] **3.3** `Uyeler`: `sp_Uyeler_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu (paket süresinden otomatik bitiş tarihi hesabı ve ilişkili listeleme join'leri dahil).
+- [x] **3.4** `Satislar`: `sp_Satislar_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu (paket fiyatı varsayılanı, indirim doğrulaması ve join'li listeleme dahil).
+- [x] **3.5** `GirisLogları`: `sp_GirisLogları_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu (kullanım süresi hesabı ve join'li listeleme dahil).
+- [x] **3.6** `SilinenKayitArsivi`: `sp_SilinenKayitArsivi_Ekle / _Listele / _Guncelle / _Sil` oluşturuldu (JSON doğrulama ve tablo filtresi dahil).
+- [x] **3.7** 24 prosedür `sqlcmd` ile hatasız derlendi; `sys.procedures` üzerinden 24 kayıt doğrulandı. Tüm prosedürler `CREATE OR ALTER` ile tekrar çalıştırılabilir, parametreli ve anlamlı Türkçe hata mesajlarıyla donatıldı.
 
 ## Aşama 4 — Trigger'lar (Seçilen 3 Tablo + INSTEAD OF DELETE)
 
-- [ ] **4.1** Trigger uygulanacak 3 tablo: `Uyeler`, `Satislar`, `GirisLogları`.
-- [ ] **4.2** `Uyeler` için `TR_Uyeler_Ekle` (pasif paket/eğitmen engeli), `TR_Uyeler_Guncelle` (pasif kayda geçiş engeli + açık girişleri otomatik kapatma), `TR_Uyeler_Sil` (JSON arşivleme) trigger'ları yazılacak.
-- [ ] **4.3** `Satislar` için `TR_Satislar_Ekle`, `TR_Satislar_Guncelle`, `TR_Satislar_Sil` trigger'ları yazılacak.
-- [ ] **4.4** `GirisLogları` için `TR_GirisLogları_Ekle`, `TR_GirisLogları_Guncelle`, `TR_GirisLogları_Sil` trigger'ları yazılacak.
-- [ ] **4.5** Silme trigger'ları silinen kaydı `SilinenKayitArsivi` tablosuna JSON olarak arşivleyecek.
-- [ ] **4.6** `Egitmenler` için `TR_Egitmenler_InsteadOfSilme` (INSTEAD OF DELETE) trigger'ı yazılacak; kaydı fiziksel silmeden `Aktif = 0` yapıp arşivleyecek.
-- [ ] **4.7** `sys.triggers` doğrulanacak: 9 AFTER trigger (3 tablo × INSERT/UPDATE/DELETE) + 1 INSTEAD OF DELETE = 10 trigger.
+- [x] **4.1** Trigger uygulanacak 3 tablo belirlendi: `Uyeler`, `Satislar`, `GirisLogları`.
+- [x] **4.2** `Uyeler` için `TR_Uyeler_Ekle` (pasif paket/eğitmen engeli), `TR_Uyeler_Guncelle` (pasif kayda geçiş engeli + üye pasife alınınca açık girişleri otomatik kapatma), `TR_Uyeler_Sil` (JSON arşivleme) oluşturuldu.
+- [x] **4.3** `Satislar` için `TR_Satislar_Ekle` (aktif üye/paket/eğitmen şartı), `TR_Satislar_Guncelle` (pasif kayda geçiş engeli), `TR_Satislar_Sil` (JSON arşivleme) oluşturuldu.
+- [x] **4.4** `GirisLogları` için `TR_GirisLogları_Ekle` (aktif üye + üyelik tarih aralığı + açık giriş engeli), `TR_GirisLogları_Guncelle` (açık giriş ve tarih aralığı denetimi), `TR_GirisLogları_Sil` (JSON arşivleme) oluşturuldu.
+- [x] **4.5** Silme trigger'ları silinen kaydı `TabloAdi`, `KayitID`, `KayitOzeti`, `KayitVerisi` (JSON), `SilenKullanici` ve zaman bilgisiyle `SilinenKayitArsivi` tablosuna otomatik yazıyor.
+- [x] **4.6** `Egitmenler` için `TR_Egitmenler_InsteadOfSilme` (INSTEAD OF DELETE) oluşturuldu; fiziksel silme yapmaz, eğitmeni arşivler ve `Aktif = 0` yapar.
+- [x] **4.7** `sys.triggers` doğrulandı: 9 AFTER trigger (3 tablo × INSERT/UPDATE/DELETE) + 1 INSTEAD OF DELETE trigger = 10 trigger etkin.
 
 ## Aşama 5 — Uçtan Uca SQL Testleri
 
-- [ ] **5.1** 6 tablonun tamamı için CRUD stored procedure testleri (`07_TestScenarios.sql`).
-- [ ] **5.2** `Uyeler`, `Satislar`, `GirisLogları` trigger testleri (INSERT/UPDATE/DELETE, pasif kayıt engelleri, ikinci açık giriş engeli, 4 JSON arşiv kaydı).
-- [ ] **5.3** INSTEAD OF DELETE trigger testi (`Egitmenler` fiziksel silinmez, pasife alınır ve `INSTEAD_OF_DELETE` türüyle arşivlenir).
-- [ ] **5.4** Index kullanılabilirlik ve kısıt ihlali testleri.
-- [ ] **5.5** Demo veriler (`06_SeedData.sql`) ve test sonuç raporu (`Docs/test-output.txt`).
+- [x] **5.1** 6 tablonun tamamı için CRUD stored procedure testleri çalıştırıldı (Ekle / Listele / Güncelle / Sil; pozitif testler transaction içinde çalışıp `ROLLBACK` ile temizlendi).
+- [x] **5.2** Trigger testleri çalıştırıldı: `Uyeler`, `Satislar`, `GirisLogları` için INSERT/UPDATE/DELETE senaryoları, pasif paket/eğitmen/üye engelleri, ikinci açık giriş engeli, açık girişlerin otomatik kapatılması ve 4 silme işleminin 4 JSON arşiv kaydı üretmesi doğrulandı.
+- [x] **5.3** INSTEAD OF DELETE trigger testi başarılı: `Egitmenler` kaydı fiziksel silinmedi, `Aktif = 0` yapıldı ve `INSTEAD_OF_DELETE` türüyle arşivlendi.
+- [x] **5.4** Index kullanılabilirlik testleri (3 zorunlu index zorunlu ipucuyla sorgulandı) ve kısıt ihlali testleri (bağımlı kayıt silme, geçersiz JSON, tekrarlanan T.C. kimlik no) başarılı.
+- [x] **5.5** Test sonuçları raporlandı: **32 test / 32 başarılı / 0 başarısız**. Çıktı: `Docs/test-output.txt`. Demo veriler `Database/06_SeedData.sql` ile yüklendi (6 paket, 4 eğitmen, 8 üye, 7 satış, 7 giriş logu, 1 örnek arşiv kaydı).
 
 ## Aşama 6 — Visual Studio WinForms Otomasyonu
 
@@ -83,7 +83,7 @@
 ## Aşama 7 — Dokümantasyon ve Sunum Hazırlığı
 
 - [ ] **7.1** Kurulum/sunum dokümanları (`Docs/KURULUM.md`, `Docs/SUNUM_NOTLARI.md`).
-- [ ] **7.2** Ekran görüntüleri (`Docs/screenshots/`) ve test çıktısı.
+- [ ] **7.2** Ekran görüntüleri (`Docs/screenshots/`).
 - [ ] **7.3** README'nin nihai hali.
 
 ## Aşama 8 — GitHub Teslimi (3 Commit, Farklı Günler)
@@ -100,18 +100,18 @@
 
 - Veritabanı adı `SporSalonuOtomasyonDB` olarak seçildi; `GymOtomasyonDB` ile isim çakışması yoktur.
 - Tüm SQL betikleri tekrar çalıştırılabilir (idempotent) hazırlanmıştır; böylece kurulum ve sunum sırasında güvenle tekrar uygulanabilir.
-- 3N (3NF) tasarım: paket, eğitmen ve üye bilgileri yalnızca kendi tablolarında tutulur; ilişkiler yabancı anahtarlarla kurulur. `Satislar.BirimFiyat` tarihsel işlem gerçeği olarak saklanır; `ToplamTutar` kalıcı hesaplanan (`PERSISTED`) sütundur. Arşivdeki `KayitVerisi` JSON'u `ISJSON` CHECK kısıtıyla doğrulanır.
-- Index'ler: `IX_Uyeler_AdSoyad`, `IX_Satislar_SatisTarihi`, `IX_GirisLoglari_Uye_GirisZamani` (PK dışı arama index'leri) + `UX_Egitmenler_Eposta`, `UX_Uyeler_Eposta` (tekil filtered index'ler).
+- Trigger'lar, iş kurallarını veritabanı katmanında uygular; WinForms uygulaması da aynı stored procedure ve tabloları kullanacak şekilde geliştirilecek. Böylece uygulama dışından yapılan işlemlerde de kurallar geçerlidir.
+- Silme işlemleri ilişkisel bütünlüğü koruyacak şekilde yapılır: bağımlı kaydı olan paket/üye prosedür içinde FK kontrolüyle engellenir; üye/satış/giriş silmeleri ve eğitmen silme isteği `SilinenKayitArsivi` tablosuna JSON olarak arşivlenir.
+- `Satislar.BirimFiyat` tarihsel işlem gerçeği olarak saklanır; `ToplamTutar` kalıcı hesaplanan (`PERSISTED`) sütundur. Arşivdeki `KayitVerisi` JSON'u `ISJSON` CHECK kısıtıyla doğrulanır.
 
 ## Dosya Yapısı
 
 ```text
 ├── Readme.md
 ├── .gitignore
-└── Database/
-    ├── 01_CreateDatabase.sql
-    ├── 02_Tables.sql
-    └── 03_Indexes.sql
+├── Database/                 # 01–07 SQL kurulum, nesne ve test betikleri
+└── Docs/
+    └── test-output.txt       # SQL test çıktısı (32/32 başarılı)
 ```
 
 ## Notlar

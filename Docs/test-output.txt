@@ -1,0 +1,55 @@
+﻿Changed database context to 'SporSalonuOtomasyonDB'.
+PaketID|PaketAdi|Aciklama|SureAy|Fiyat|Aktif|OlusturmaTarihi
+-------|--------|--------|------|-----|-----|---------------
+7|Test Paketi Güncel|Güncellendi|3|1750.00|1|2026-12-18 21:32:44
+UyeID|TcKimlikNo|Ad|Soyad|DogumTarihi|Cinsiyet|Telefon|Eposta|Adres|UyelikPaketID|PaketAdi|EgitmenID|EgitmenAdSoyad|UyelikBaslangicTarihi|UyelikBitisTarihi|Aktif|OlusturmaTarihi
+-----|----------|--|-----|-----------|--------|-------|------|-----|-------------|--------|---------|--------------|---------------------|-----------------|-----|---------------
+9|19999999991|Test|Üye Güncel|1994-06-15|Belirtilmedi|0555 999 00 03|test.uye@example.com|Test Adres Güncel|1|Aylık Fitness|1|Deniz Yıldız|2026-12-18|2027-01-18|1|2026-12-18 21:32:44
+SatisID|SatisTarihi|UyeID|UyeAdSoyad|UyeTcKimlikNo|PaketID|PaketAdi|EgitmenID|EgitmenAdSoyad|Adet|BirimFiyat|IndirimTutar|ToplamTutar|OdemeYontemi|Aciklama|OlusturmaTarihi
+-------|-----------|-----|----------|-------------|-------|--------|---------|--------------|----|----------|------------|-----------|------------|--------|---------------
+8|2026-12-18 21:32:44|9|Test Üye Güncel|19999999991|1|Aylık Fitness|1|Deniz Yıldız|1|1200.00|50.00|1150.00|Nakit|Test satışı güncel|2026-12-18 21:32:44
+GirisID|UyeID|UyeAdSoyad|UyeTcKimlikNo|GirisZamani|CikisZamani|GirisYontemi|Notlar|OlusturmaTarihi|KalisDakika
+-------|-----|----------|-------------|-----------|-----------|------------|------|---------------|-----------
+8|9|Test Üye Güncel|19999999991|2026-12-18 19:32:44|2026-12-18 21:32:44|QR Kod|Çıkışı açık test girişi|2026-12-18 21:32:44|120
+ArsivID|TabloAdi|KayitID|IslemTuru|KayitOzeti|KayitVerisi|SilinmeTarihi|SilenKullanici
+-------|--------|-------|---------|----------|-----------|-------------|--------------
+4|Uyeler|9|SILME|Üye: Test Üye Güncel | TC: 19999999991|{"UyeID":9,"TcKimlikNo":"19999999991","Ad":"Test","Soyad":"Üye Güncel","DogumTarihi":"1994-06-15","Cinsiyet":"Belirtilmedi","Telefon":"0555 999 00 03","Eposta":"test.uye@example.com","Adres":"Test Adres Güncel","UyelikPaketID":1,"EgitmenID":1,"UyelikBaslan|2026-12-18 21:32:45|Eylem\eylem
+1|Uyeler|999|SILME|Örnek arşiv kaydı: Silinen demo üye (TC: 99999999999)|{"UyeID":999,"TcKimlikNo":"99999999999","Ad":"Örnek","Soyad":"Kayıt","UyelikPaketID":1,"Aktif":true,"Aciklama":"SilinenKayitArsivi demo kaydıdır."}|2026-12-16 21:28:08|Eylem\eylem
+TestNo|TestAdi|Durum|Aciklama
+------|-------|-----|--------
+1|UyelikPaketleri_Ekle (SP)|BASARILI|Yeni paket eklendi.
+2|UyelikPaketleri_Guncelle (SP)|BASARILI|Paket adı, süresi ve fiyatı güncellendi.
+3|Egitmenler_Ekle (SP)|BASARILI|Yeni eğitmen eklendi.
+4|Egitmenler_Guncelle (SP)|BASARILI|Uzmanlık alanı güncellendi.
+5|Uyeler_Ekle (SP) + otomatik bitiş tarihi|BASARILI|Paket süresinden 1 aylık bitiş tarihi hesaplandı.
+6|Uyeler_Guncelle (SP)|BASARILI|Soyad, telefon ve adres güncellendi.
+7|Satislar_Ekle (SP) + varsayılan fiyat + hesaplanan toplam|BASARILI|Paket fiyatı otomatik alındı, toplam tutar hesaplandı.
+8|Satislar_Guncelle (SP)|BASARILI|Adet, indirim, ödeme yöntemi ve toplam tutar güncellendi.
+9|Satislar_Sil (SP) + TR_Satislar_Sil (AFTER DELETE)|BASARILI|Satış silindi ve JSON olarak arşivlendi.
+10|GirisLogları_Ekle (SP)|BASARILI|Açık giriş kaydı oluşturuldu.
+11|GirisLogları_Guncelle (SP)|BASARILI|Giriş zamanı, çıkış zamanı ve yöntem güncellendi.
+12|TR_Uyeler_Guncelle (pasife alma -> açık girişi kapatma)|BASARILI|Üye pasife alındığında açık giriş otomatik kapatıldı.
+13|GirisLogları_Sil (SP) + TR_GirisLogları_Sil (AFTER DELETE)|BASARILI|Giriş kaydı silindi ve JSON olarak arşivlendi.
+14|Uyeler_Sil (SP) + TR_Uyeler_Sil (AFTER DELETE)|BASARILI|Üye silindi ve JSON olarak arşivlendi.
+15|Egitmenler_Sil (SP) + TR_Egitmenler_InsteadOfSilme|BASARILI|Fiziksel silme yapılmadı; eğitmen pasife alındı ve arşivlendi.
+16|UyelikPaketleri_Sil (SP)|BASARILI|Bağımlı kaydı olmayan test paketi silindi.
+17|SilinenKayitArsivi_Ekle (SP)|BASARILI|Manuel arşiv kaydı eklendi.
+18|SilinenKayitArsivi_Guncelle (SP)|BASARILI|Arşiv özeti ve JSON verisi güncellendi.
+19|SilinenKayitArsivi_Sil (SP)|BASARILI|Manuel arşiv kaydı silindi.
+20|Trigger arşiv toplamı|BASARILI|4 silme işlemi (Satış, Giriş, Üye, Eğitmen) 4 arşiv kaydı oluşturdu.
+21|Rollback ile temiz durum|BASARILI|Pozitif testlerin veritabanı kalıcı değişikliği bırakmadı doğrulandı.
+22|TR_Uyeler_Ekle: pasif paket engeli|BASARILI|Beklenen hata 51001 alındı, kayıt eklenmedi.
+23|TR_Uyeler_Ekle: pasif eğitmen engeli|BASARILI|Beklenen hata 51001 alındı, kayıt eklenmedi.
+24|TR_Satislar_Ekle: pasif paket engeli|BASARILI|Beklenen hata 51101 alındı, satış eklenmedi.
+25|TR_Satislar_Ekle: pasif üye engeli|BASARILI|Beklenen hata 51101 alındı, satış eklenmedi.
+26|TR_GirisLogları_Ekle: ikinci açık giriş engeli|BASARILI|Beklenen hata 51202 alındı, kayıt eklenmedi.
+27|TR_GirisLogları_Ekle: pasif üye / tarih aralığı engeli|BASARILI|Beklenen hata 51201 alındı, kayıt eklenmedi.
+28|sp_Uyeler_Sil: bağımlı kayıt (FK) engeli|BASARILI|Beklenen hata 50241 alındı; üye silinmedi, arşiv değişmedi.
+29|sp_SilinenKayitArsivi_Ekle: geçersiz JSON engeli|BASARILI|Beklenen hata 50504 alındı, kayıt eklenmedi.
+30|sp_Egitmenler_Ekle: tekrarlanan T.C. engeli|BASARILI|Beklenen hata 50105 alındı, kayıt eklenmedi.
+31|sp_UyelikPaketleri_Sil: bağımlı kayıt engeli|BASARILI|Beklenen hata 50021 alındı, paket silinmedi.
+32|Index kullanılabilirlik testi (3 tablo)|BASARILI|Üç arama indexi zorunlu index ipucuyla sorgularda kullanıldı.
+ToplamTest|BasariliTest|BasarisizTest
+----------|------------|-------------
+32|32|0
+TÜM SQL TESTLERİ BAŞARIYLA TAMAMLANDI.
